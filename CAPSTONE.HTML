@@ -1,0 +1,644 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CraveBite - Food Delivery</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #fffdf8;
+            color: #292929;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation */
+        header {
+            background: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px #ddd;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #209b55;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            margin-left: 22px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #209b55;
+        }
+
+        /* Hero section */
+        .hero {
+            min-height: 420px;
+            padding: 70px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            background: #eaf8ed;
+        }
+
+        .hero-content {
+            max-width: 550px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 span {
+            color: #209b55;
+        }
+
+        .hero p {
+            font-size: 17px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .hero img {
+            width: 42%;
+            max-width: 430px;
+            border-radius: 25px;
+            object-fit: cover;
+        }
+
+        .btn {
+            background: #209b55;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 16px;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: #14743c;
+        }
+
+        /* Common sections */
+        section {
+            padding: 60px 7%;
+        }
+
+        .heading {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 35px;
+        }
+
+        .heading span {
+            color: #209b55;
+        }
+
+        /* Search */
+        .search-box {
+            display: block;
+            margin: 0 auto 30px;
+            padding: 13px;
+            width: 100%;
+            max-width: 450px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        /* Categories */
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .category {
+            background: white;
+            padding: 25px 10px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #ddd;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .category:hover {
+            transform: translateY(-5px);
+            background: #eaf8ed;
+        }
+
+        .category h3 {
+            margin-top: 10px;
+        }
+
+        .category .emoji {
+            font-size: 38px;
+        }
+
+        /* Food cards */
+        .food-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .food-card {
+            background: white;
+            border-radius: 13px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px #ddd;
+            transition: 0.3s;
+        }
+
+        .food-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .food-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .food-info {
+            padding: 18px;
+        }
+
+        .food-info h3 {
+            margin-bottom: 10px;
+        }
+
+        .food-info p {
+            color: #666;
+            margin-bottom: 12px;
+        }
+
+        .price {
+            color: #209b55;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .food-info button {
+            margin-top: 12px;
+            width: 100%;
+        }
+
+        /* Cart */
+        .cart {
+            background: #eaf8ed;
+            text-align: center;
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .cart h2 {
+            margin-bottom: 12px;
+        }
+
+        #cartItems {
+            margin: 15px 0;
+            line-height: 2;
+        }
+
+        /* About */
+        .about {
+            background: #f5f5f5;
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        .about p {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        /* Contact */
+        form {
+            max-width: 500px;
+            margin: auto;
+        }
+
+        form input, form textarea {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        form textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        form button {
+            width: 100%;
+        }
+
+        /* Footer */
+        footer {
+            background: #202820;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        /* Responsive design */
+        @media(max-width: 800px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero img {
+                width: 85%;
+            }
+
+            .food-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .categories {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            nav a {
+                margin-left: 10px;
+            }
+        }
+
+        @media(max-width: 500px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            nav a {
+                margin: 0;
+                font-size: 14px;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .food-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="logo">🍴 CraveBite</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#categories">Categories</a>
+            <a href="#food">Food</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+            <a href="#cart">🛒 Cart (<span id="cartCount">0</span>)</a>
+        </nav>
+    </header>
+
+    <!-- Home section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Delicious Food, <span>Delivered Fast!</span></h1>
+            <p>
+                Welcome to CraveBite! Explore delicious food,
+                choose your favourite dishes and enjoy every bite.
+            </p>
+            <a href="#food" class="btn">Order Now</a>
+        </div>
+
+        <img
+            src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800"
+            alt="Delicious food">
+    </section>
+
+    <!-- Categories -->
+    <section id="categories">
+        <h2 class="heading">Food <span>Categories</span></h2>
+
+        <div class="categories">
+            <div class="category" onclick="filterFood('Pizza')">
+                <div class="emoji">🍕</div>
+                <h3>Pizza</h3>
+            </div>
+
+            <div class="category" onclick="filterFood('Burger')">
+                <div class="emoji">🍔</div>
+                <h3>Burgers</h3>
+            </div>
+
+            <div class="category" onclick="filterFood('Dessert')">
+                <div class="emoji">🍰</div>
+                <h3>Desserts</h3>
+            </div>
+
+            <div class="category" onclick="filterFood('Drink')">
+                <div class="emoji">🥤</div>
+                <h3>Drinks</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Food section -->
+    <section id="food">
+        <h2 class="heading">Our Popular <span>Food</span></h2>
+
+        <input
+            type="text"
+            class="search-box"
+            id="searchInput"
+            placeholder="Search your favourite food..."
+            oninput="searchFood()">
+
+        <div class="food-container" id="foodContainer">
+
+            <div class="food-card" data-name="Pizza" data-category="Pizza">
+                <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600" alt="Pizza">
+                <div class="food-info">
+                    <h3>Cheese Pizza</h3>
+                    <p>Delicious cheesy pizza.</p>
+                    <div class="price">₹249</div>
+                    <button class="btn" onclick="addToCart('Cheese Pizza',249)">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="food-card" data-name="Burger" data-category="Burger">
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600" alt="Burger">
+                <div class="food-info">
+                    <h3>Classic Burger</h3>
+                    <p>Fresh and tasty burger.</p>
+                    <div class="price">₹149</div>
+                    <button class="btn" onclick="addToCart('Classic Burger',149)">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="food-card" data-name="Cake" data-category="Dessert">
+                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600" alt="Cake">
+                <div class="food-info">
+                    <h3>Chocolate Cake</h3>
+                    <p>Rich chocolate dessert.</p>
+                    <div class="price">₹199</div>
+                    <button class="btn" onclick="addToCart('Chocolate Cake',199)">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="food-card" data-name="Pasta" data-category="Pizza">
+                <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=600" alt="Pasta">
+                <div class="food-info">
+                    <h3>Italian Pasta</h3>
+                    <p>Creamy and delicious pasta.</p>
+                    <div class="price">₹179</div>
+                    <button class="btn" onclick="addToCart('Italian Pasta',179)">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="food-card" data-name="Drink" data-category="Drink">
+                <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=600" alt="Drink">
+                <div class="food-info">
+                    <h3>Fresh Juice</h3>
+                    <p>Refreshing fruit juice.</p>
+                    <div class="price">₹99</div>
+                    <button class="btn" onclick="addToCart('Fresh Juice',99)">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="food-card" data-name="Fries" data-category="Burger">
+                <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=600" alt="Fries">
+                <div class="food-info">
+                    <h3>French Fries</h3>
+                    <p>Crispy golden french fries.</p>
+                    <div class="price">₹119</div>
+                    <button class="btn" onclick="addToCart('French Fries',119)">Add to Cart</button>
+                </div>
+            </div>
+
+        </div>
+
+        <p id="noResults" style="display:none;text-align:center;margin-top:20px;">
+            No food items found.
+        </p>
+    </section>
+
+    <!-- Shopping cart -->
+    <section id="cart">
+        <div class="cart">
+            <h2>🛒 Your Shopping Cart</h2>
+
+            <div id="cartItems">Your cart is empty.</div>
+
+            <h3>Total: ₹<span id="total">0</span></h3>
+
+            <br>
+            <button class="btn" onclick="placeOrder()">Place Order</button>
+        </div>
+    </section>
+
+    <!-- About section -->
+    <section class="about" id="about">
+        <h2 class="heading">About <span>CraveBite</span></h2>
+
+        <p>
+            CraveBite is a food delivery website designed to make
+            food selection simple and convenient. Customers can
+            explore different food items, search for dishes and
+            add their favourites to the shopping cart.
+        </p>
+    </section>
+
+    <!-- Contact section -->
+    <section id="contact">
+        <h2 class="heading">Contact <span>Us</span></h2>
+
+        <form onsubmit="sendMessage(event)">
+            <input type="text" id="customerName"
+                placeholder="Your Name" required>
+
+            <input type="email" id="customerEmail"
+                placeholder="Your Email" required>
+
+            <textarea id="customerMessage"
+                placeholder="Your Message" required></textarea>
+
+            <button class="btn" type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 CraveBite. All Rights Reserved.</p>
+        <p>Made with ❤️ using HTML, CSS and JavaScript.</p>
+    </footer>
+
+    <script>
+        // Shopping cart data
+        let cart = [];
+        let total = 0;
+
+        // Add food to cart
+        function addToCart(name, price) {
+            cart.push({
+                name: name,
+                price: price
+            });
+
+            total = total + price;
+
+            document.getElementById("cartCount").innerText = cart.length;
+            document.getElementById("total").innerText = total;
+
+            showCart();
+
+            alert(name + " added to cart!");
+        }
+
+        // Display cart items
+        function showCart() {
+            let cartItems = document.getElementById("cartItems");
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = "Your cart is empty.";
+                return;
+            }
+
+            cartItems.innerHTML = "";
+
+            cart.forEach(function(item, index) {
+                cartItems.innerHTML +=
+                    `<p>${index + 1}. ${item.name} - ₹${item.price}
+                    <button onclick="removeItem(${index})">Remove</button></p>`;
+            });
+        }
+
+        // Remove item from cart
+        function removeItem(index) {
+            total = total - cart[index].price;
+
+            cart.splice(index, 1);
+
+            document.getElementById("cartCount").innerText = cart.length;
+            document.getElementById("total").innerText = total;
+
+            showCart();
+        }
+
+        // Place order
+        function placeOrder() {
+            if (cart.length === 0) {
+                alert("Please add food items first!");
+            } else {
+                alert("Thank you! Your demo order has been placed.");
+
+                cart = [];
+                total = 0;
+
+                document.getElementById("cartCount").innerText = 0;
+                document.getElementById("total").innerText = 0;
+
+                showCart();
+            }
+        }
+
+        // Search food items
+        function searchFood() {
+            let search = document.getElementById("searchInput")
+                .value.toLowerCase();
+
+            let cards = document.querySelectorAll(".food-card");
+            let found = 0;
+
+            cards.forEach(function(card) {
+                let name = card.dataset.name.toLowerCase();
+
+                if (name.includes(search)) {
+                    card.style.display = "block";
+                    found++;
+                } else {
+                    card.style.display = "none";
+                }
+            });
+
+            document.getElementById("noResults").style.display =
+                found === 0 ? "block" : "none";
+        }
+
+        // Filter food by category
+        function filterFood(category) {
+            let cards = document.querySelectorAll(".food-card");
+            let found = 0;
+
+            document.getElementById("searchInput").value = "";
+
+            cards.forEach(function(card) {
+                if (card.dataset.category === category) {
+                    card.style.display = "block";
+                    found++;
+                } else {
+                    card.style.display = "none";
+                }
+            });
+
+            document.getElementById("noResults").style.display =
+                found === 0 ? "block" : "none";
+
+            document.getElementById("food").scrollIntoView();
+        }
+
+        // Contact form
+        function sendMessage(event) {
+            event.preventDefault();
+
+            let name = document.getElementById("customerName").value;
+
+            alert("Thank you " + name + "! Your message has been received.");
+
+            document.querySelector("form").reset();
+        }
+    </script>
+
+</body>
+</html>
